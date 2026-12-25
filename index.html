@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClinicRank – AI Local SEO for Clinics (Demo)</title>
+  <meta name="description" content="Demo MVP of a local SEO platform for dental and physiotherapy clinics.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231e3a6e'/%3E%3Cpath d='M8 21l6-6 4 4 7-8' stroke='%23f2b45a' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <noscript><p class="noscript">This demo needs JavaScript. Please enable it and reload.</p></noscript>
+
+  <!-- Welcome / Demo Mode -->
+  <section id="welcome" class="welcome" hidden aria-labelledby="welcome-title">
+    <div class="welcome-inner">
+      <div class="brand brand-lg"><span class="brand-mark"><i data-lucide="trending-up"></i></span><span>ClinicRank</span></div>
+      <p class="eyebrow">Demo Mode</p>
+      <h1 id="welcome-title">Help nearby patients find your clinic</h1>
+      <p class="lead">See what is weak in your Google Business Profile, which local searches matter, and what to do next. Choose a sample clinic to start.</p>
+      <div class="choice-grid">
+        <button class="choice" data-action="start-demo" data-business="physio">
+          <span class="choice-icon"><i data-lucide="activity"></i></span>
+          <strong>Physiotherapy Clinic</strong>
+          <span>Ahmedabad Physio Care</span>
+          <em>Explore demo <i data-lucide="arrow-right"></i></em>
+        </button>
+        <button class="choice" data-action="start-demo" data-business="dental">
+          <span class="choice-icon"><i data-lucide="smile"></i></span>
+          <strong>Dental Clinic</strong>
+          <span>Smile Dental Studio</span>
+          <em>Explore demo <i data-lucide="arrow-right"></i></em>
+        </button>
+      </div>
+      <p class="fineprint">All clinics, numbers and reviews in this demo are sample data. Nothing is connected to Google.</p>
+    </div>
+  </section>
+
+  <!-- Application -->
+  <div id="app" class="app" hidden>
+    <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+      <div class="sidebar-head">
+        <div class="brand"><span class="brand-mark"><i data-lucide="trending-up"></i></span><span>ClinicRank</span></div>
+        <button class="icon-btn only-mobile" data-action="close-menu" aria-label="Close menu"><i data-lucide="x"></i></button>
+      </div>
+      <nav>
+        <a href="#overview" data-page="overview"><i data-lucide="layout-dashboard"></i>Overview</a>
+        <a href="#audit" data-page="audit"><i data-lucide="scan-search"></i>AI Business Audit</a>
+        <a href="#keywords" data-page="keywords"><i data-lucide="search"></i>Keyword Research</a>
+        <a href="#reviews" data-page="reviews"><i data-lucide="star"></i>Review Management</a>
+        <a href="#studio" data-page="studio"><i data-lucide="pen-line"></i>AI Marketing Studio</a>
+        <a href="#analytics" data-page="analytics"><i data-lucide="bar-chart-3"></i>Performance Analytics</a>
+        <a href="#settings" data-page="settings"><i data-lucide="settings"></i>Settings</a>
+      </nav>
+      <div class="sidebar-note">
+        <strong>Demo workspace</strong>
+        <p>Sample data only. Not connected to Google.</p>
+        <button class="btn btn-ghost btn-sm" data-action="restart-demo"><i data-lucide="rotate-ccw"></i>Restart demo</button>
+      </div>
+    </aside>
+    <div id="scrim" class="scrim" data-action="close-menu" hidden></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button id="menu-btn" class="icon-btn only-mobile" data-action="open-menu" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar"><i data-lucide="menu"></i></button>
+        <label class="biz-select">
+          <span class="sr-only">Select business</span>
+          <i data-lucide="building-2"></i>
+          <select id="business-select">
+            <option value="physio">Ahmedabad Physio Care</option>
+            <option value="dental">Smile Dental Studio</option>
+          </select>
+        </label>
+        <span class="pill pill-demo">Demo data</span>
+        <a class="profile" href="#settings" aria-label="Open profile settings">
+          <span class="avatar" id="avatar">CO</span>
+          <span class="profile-text"><strong id="owner-name">Clinic Owner</strong><small>Demo account</small></span>
+        </a>
+      </header>
+      <main id="content" class="content" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
